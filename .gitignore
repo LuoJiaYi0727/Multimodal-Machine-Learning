@@ -1,0 +1,15 @@
+/.venv/
+/.cache/
+/data/
+/models/
+/library/
+/demo/
+__pycache__/
+*.sqlite*
+*.part
+*.zip
+*.pdf
+.env
+.vscode/
+.idea/
+Experiment2.md

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="local-token" content="{{ token }}">
+<title>知屿 · 本地多模态资料库</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#524acb"/><path d="m8 25 12 6 12-6M8 20l12 6 12-6" stroke="white" stroke-width="2.1" fill="none"/><path fill="#fff" d="m7 15 13-7 13 7-13 7z"/></svg>知屿</div>
+<div class="caption">个人资料库</div>
+<nav>
+<button data-view="paper" class="active"><i data-icon="book"></i>文献检索<b id="np">0</b></button>
+<button data-view="image"><i data-icon="photo"></i>图像探索<b id="ni">0</b></button>
+<button data-view="fav"><i data-icon="star"></i>我的收藏<b id="nf">0</b></button>
+<button data-view="demo"><i data-icon="folder"></i>智能归档</button>
+</nav>
+<div class="sidefoot"><div><em></em>本地运行</div><small>CPU &nbsp; / &nbsp; ONNX Runtime</small></div>
+</aside>
+<main>
+<header><div><div class="eyebrow" id="label"></div><h1 id="title">文献检索</h1></div>
+<button id="refresh" class="outline"><i data-icon="reload"></i>更新索引</button></header>
+<section id="browse">
+<div id="tabs" hidden><button data-kind="paper">论文</button><button data-kind="image">图片</button></div>
+<form id="form"><i data-icon="search"></i><input id="q" autocomplete="off" maxlength="500" aria-label="搜索">
+<button type="button" id="clear" title="清空">×</button><button class="primary" id="submit">搜索</button></form>
+<div class="suggestions" id="tips"></div>
+<div class="bar"><h2 id="summary"></h2><label>返回数量 &nbsp;<select id="k"><option>6</option><option>12</option><option>24</option><option>48</option></select></label></div>
+<div id="results"></div>
+</section>
+<section id="organizer" hidden>
+<div class="box">
+<h2>按研究主题整理样例</h2>
+<p>从课程论文库复制最多六篇到 demo 目录。移动与撤销都只作用于该目录。</p>
+<label>分类主题（逗号分隔）<input id="topics" value="{{ topics }}"></label>
+<div class="actions"><button class="primary" data-mode="preview">预览分类</button><button class="outline" data-mode="apply" disabled>移动副本</button><button class="outline" data-mode="undo">撤销上次移动</button></div>
+</div>
+<div id="tree"></div>
+</section>
+<div id="status" role="status" hidden></div>
+</main>
+<dialog><div id="lightbox"></div><form method="dialog"><button class="outline">关闭</button></form></dialog>
+</body></html>

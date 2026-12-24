@@ -1,0 +1,102 @@
+{
+  "library": {
+    "paper": 50,
+    "image": 128,
+    "chunks": 16825,
+    "favorites": 0
+  },
+  "zh": {
+    "n": 18,
+    "hit1": 12,
+    "hit5": 18,
+    "rank": {
+      "自行车": 5,
+      "汽车": 2,
+      "摩托车": 1,
+      "飞机": 1,
+      "一辆公交车": 1,
+      "火车": 1,
+      "卡车": 1,
+      "船": 1,
+      "红绿灯": 2,
+      "一只鸟": 1,
+      "一只猫": 1,
+      "一只狗": 1,
+      "马": 2,
+      "大象": 2,
+      "熊": 2,
+      "一群斑马": 1,
+      "长颈鹿": 1,
+      "雨伞": 1
+    }
+  },
+  "en": {
+    "n": 18,
+    "hit1": 11,
+    "hit5": 18,
+    "rank": {
+      "a bicycle": 3,
+      "a car": 3,
+      "a motorcycle": 1,
+      "an airplane": 1,
+      "a bus": 1,
+      "a train": 1,
+      "a truck": 4,
+      "a boat": 1,
+      "a traffic light": 2,
+      "a bird": 1,
+      "a cat": 1,
+      "a dog": 1,
+      "a horse": 2,
+      "an elephant": 1,
+      "a bear": 2,
+      "a zebra": 1,
+      "a giraffe": 1,
+      "an umbrella": 2
+    }
+  },
+  "paper": [
+    {
+      "query": "Transformer 的核心架构是什么？",
+      "target": "1706.03762",
+      "rank": 1,
+      "first": "1706.03762",
+      "page": 2
+    },
+    {
+      "query": "如何用残差学习训练更深的神经网络？",
+      "target": "1512.03385",
+      "rank": 3,
+      "first": "1803.10122",
+      "page": 2
+    },
+    {
+      "query": "如何从自然语言监督中学习图像表示？",
+      "target": "2103.00020",
+      "rank": 1,
+      "first": "2103.00020",
+      "page": 2
+    },
+    {
+      "query": "如何通过扩散过程去噪生成图片？",
+      "target": "2006.11239",
+      "rank": null,
+      "first": "2209.03003",
+      "page": 39
+    },
+    {
+      "query": "How does proximal policy optimization work?",
+      "target": "1707.06347",
+      "rank": 1,
+      "first": "1707.06347",
+      "page": 8
+    },
+    {
+      "query": "How can a robot learn a vision-language-action model?",
+      "target": "2406.09246",
+      "rank": 3,
+      "first": "2307.15818",
+      "page": 3
+    }
+  ]
+}

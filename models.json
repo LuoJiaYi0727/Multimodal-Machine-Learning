@@ -1,0 +1,25 @@
+{
+  "chinese-clip-vit-base-patch16": {
+    "revision": "f26904860903e70e050b8f48255e5f48401816e9",
+    "files": {
+      "onnx/model_quantized.onnx": "a2c2849329eafb24100acec5a9421a39f8cb445296444c5c98855b69e5e7a751",
+      "preprocessor_config.json": "cdc557cad20f138ea0becfa9b147722836aabbad",
+      "tokenizer.json": "15df791881f91e7963c9e0d704de2f2037baa002"
+    }
+  },
+  "clip-vit-base-patch32": {
+    "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+    "files": {
+      "onnx/model_quantized.onnx": "0898a3facfdb27f0a041e57649b4989cfd094e4a0040d6ae75ed69917dfc7328",
+      "preprocessor_config.json": "e0675735fd0052745f2f7b7291e4aa7859389998",
+      "tokenizer.json": "bc1f77d20440541dd073ebae6f6c401087c7d34e"
+    }
+  },
+  "paraphrase-multilingual-MiniLM-L12-v2": {
+    "revision": "2c4055b12046f11709e9df2c122e59ffbdc2f900",
+    "files": {
+      "onnx/model_quantized.onnx": "66fc00f5f29afcaff34092e1bdd20008ca3918265a82fb9695a551e510cc4ebc",
+      "tokenizer.json": "b60b6b43406a48bf3638526314f3d232d97058bc93472ff2de930d43686fa441"
+    }
+  }
+}
