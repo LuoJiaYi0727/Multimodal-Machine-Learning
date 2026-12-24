@@ -8,7 +8,8 @@ import onnxruntime as ort
 from PIL import Image, ImageOps
 from tokenizers import Tokenizer
 
-from download import MODELS, MANIFEST, TEXT, CN, EN, model
+from src.config import CN, EN, MODELS, TEXT
+from src.utils.download import MANIFEST, model
 
 
 def unit(x):

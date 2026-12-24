@@ -7,9 +7,10 @@ import pymupdf
 from flask import Flask, abort, g, jsonify, render_template, request, send_file
 from PIL import Image, ImageOps
 
-from download import ROOT, DATA
-from library import catalog, connect, index, search, stats
-from organize import DEFAULT, organize, undo
+from src.config import DATA, DEMO
+from src.core.library import catalog, connect, index, search, stats
+from src.core.organize import DEFAULT, organize, undo
+from src.utils.demo import demo_files
 
 
 def create_app(home):
@@ -66,8 +67,7 @@ def create_app(home):
                 folder.mkdir(exist_ok=True,parents=True)
                 return index(db,folder,kind)
             if action=="demo":
-                from main import demo_files
-                folder = ROOT/"demo"
+                folder = DEMO
                 demo_db = connect(home/"demo")
                 try:
                     mode = d.get("mode")

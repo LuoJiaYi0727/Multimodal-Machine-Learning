@@ -97,7 +97,7 @@ async function demo(mode){
   const r=await api('demo',{mode,topics});
   const preview=mode==='preview';
   const rows=preview?r.files.map(f=>[f.topic,f.source.split(/[\\/]/).pop()]):r.tree.map(t=>[t.includes('/')?t.split('/')[0]:'待整理',t.split('/').pop()]);
-  $('#tree').innerHTML='<h2>'+(preview?'预览 · 尚未移动':'demo / 目录结构')+'</h2>'+ (rows.map(([t,n])=>'<div class="folder">'+icon('folder')+'<b>'+esc(t)+'</b><span>'+esc(n)+'</span></div>').join('')||'<p class="empty">点击预览分类生成副本。请先准备课程论文。</p>');
+  $('#tree').innerHTML='<h2>'+(preview?'预览 · 尚未移动':'data/demo 目录结构')+'</h2>'+ (rows.map(([t,n])=>'<div class="folder">'+icon('folder')+'<b>'+esc(t)+'</b><span>'+esc(n)+'</span></div>').join('')||'<p class="empty">点击预览分类生成副本。请先准备课程论文。</p>');
   apply.disabled=!(preview&&rows.length&&topics===$('#topics').value);
   notice((r.errors||[]).join(' ')||(mode==='apply'?'已整理演示副本':mode==='undo'?'已还原 '+r.restored+' 篇':''));
  }finally{all('[data-mode]:not([data-mode=apply])').forEach(b=>b.disabled=false)}

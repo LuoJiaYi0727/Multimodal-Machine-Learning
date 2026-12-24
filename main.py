@@ -1,29 +1,19 @@
 """Unified CLI for the course and local web viewer."""
 import argparse
 import json
-import shutil
 import sys
 from pathlib import Path
 
-from download import DATA, ROOT, prepare
-from library import catalog, connect, index, search, stats
-from organize import DEFAULT, organize, undo
-
-
-def demo_files():
-    folder = ROOT / "demo"
-    folder.mkdir(exist_ok=True)
-    keys = ("1512.03385", "1706.03762", "1707.06347", "2103.00020", "2006.11239", "2406.09246")
-    for key in keys:
-        p = next((DATA / "papers").glob(key+" *.pdf"), None)
-        if p and not any(folder.rglob(p.name)):
-            shutil.copy2(p,folder / p.name)
-    return folder
+from src.config import STORAGE
+from src.core.library import catalog, connect, index, search, stats
+from src.core.organize import DEFAULT, organize, undo
+from src.utils.demo import demo_files
+from src.utils.download import prepare
 
 
 def cli():
     parser = argparse.ArgumentParser(description="知屿 · 本地文献与图像助手")
-    parser.add_argument("--db-dir", type=Path, default=ROOT/"library", help="独立索引和归档记录目录")
+    parser.add_argument("--db-dir", type=Path, default=STORAGE, help="独立索引和归档记录目录")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("prepare", help="准备模型或课程数据").add_argument("target", nargs="?", default="all",
                     choices=("all","models","data","papers","images"))
@@ -43,7 +33,7 @@ def cli():
         p.add_argument("--dry-run", action="store_true",help="预演，不移动文件")
     sub.add_parser("undo",help="撤销上次或指定批次的移动").add_argument("batch",nargs="?")
     sub.add_parser("stats",help="查看库统计")
-    sub.add_parser("demo",help="复制最多六篇课程样例到 demo 文件夹")
+    sub.add_parser("demo",help="复制最多六篇课程样例到 data/demo 文件夹")
     sub.add_parser("list",help="列出已索引文件").add_argument("kind", choices=("paper","image"))
     sub.add_parser("serve",help="启动本地网页").add_argument("--port",type=int,default=8765)
     args = parser.parse_args()
@@ -56,7 +46,7 @@ def cli():
         print(demo_files())
         return
     if cmd == "serve":
-        from webapp import create_app
+        from src.web.webapp import create_app
         create_app(args.db_dir).run(host="127.0.0.1", port=args.port, threaded=True, debug=False)
         return
     db = connect(args.db_dir)

@@ -1,15 +1,17 @@
 """Small integration tests. Run after preparing the models."""
+import re
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import pymupdf
 from PIL import Image
 
-from download import ROOT
-from library import catalog, connect, index, search
-from organize import organize, topics, undo
-from webapp import create_app
+from src.config import ROOT
+from src.core.library import catalog, connect, index, search
+from src.core.organize import organize, topics, undo
+from src.web.webapp import create_app
 
 
 def pdf(path, text):
@@ -21,7 +23,9 @@ def pdf(path, text):
 
 class TestLibrary(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(dir=ROOT)
+        cache = ROOT / ".cache"
+        cache.mkdir(exist_ok=True)
+        self.tmp = tempfile.TemporaryDirectory(dir=cache)
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         self.home = self.root/"store"
@@ -64,6 +68,35 @@ class TestLibrary(unittest.TestCase):
         for raw in ("..","a/b","CON","foo\\bar",",","C:","abc."):
             with self.assertRaises(ValueError):
                 topics(raw)
+
+    def test_web_demo_uses_copies(self):
+        data = self.root / "data"
+        demo = data / "demo"
+        original = data / "papers" / "1706.03762 Example.pdf"
+        original.parent.mkdir(parents=True)
+        pdf(original, "Machine translation with self attention.")
+        client = create_app(self.home).test_client()
+        html = client.get("/").get_data(as_text=True)
+        token = re.search(r'name="local-token" content="([^"]+)"', html).group(1)
+        for url in ("/static/style.css", "/static/app.js"):
+            self.assertIn(url, html)
+            with client.get(url) as response:
+                self.assertEqual(response.status_code, 200)
+                self.assertTrue(response.data)
+
+        def request_demo(mode):
+            response = client.post("/api/demo", json={"mode": mode, "topics": "NLP"},
+                                   headers={"X-Local-Token": token})
+            self.assertEqual(response.status_code, 200)
+            return response.get_json()["tree"]
+
+        with (patch("src.utils.demo.DATA", data), patch("src.utils.demo.DEMO", demo),
+              patch("src.web.webapp.DEMO", demo)):
+            self.assertEqual(request_demo("preview"), [original.name])
+            self.assertEqual(request_demo("apply"), ["NLP/" + original.name])
+            self.assertEqual(request_demo("undo"), [original.name])
+        self.assertEqual(original.read_bytes(), (demo / original.name).read_bytes())
+        self.assertEqual(catalog(self.db, "paper"), [])
 
     def test_image_and_web(self):
         for color in ("red","blue"):

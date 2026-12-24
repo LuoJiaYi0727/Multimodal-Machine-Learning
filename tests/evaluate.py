@@ -3,8 +3,8 @@ import json
 import zipfile
 from pathlib import Path
 
-from download import DATA, ROOT
-from library import catalog, connect, search, stats
+from src.config import DATA, STORAGE
+from src.core.library import catalog, connect, search, stats
 
 # Simple one-object queries. A hit means >=1 photo with that class in the first k.
 QUERIES = [
@@ -58,5 +58,5 @@ def evaluate(db):
 if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser()
-    parser.add_argument("--db-dir",type=Path,default=ROOT/"library")
+    parser.add_argument("--db-dir",type=Path,default=STORAGE)
     print(json.dumps(evaluate(connect(parser.parse_args().db_dir)),ensure_ascii=False,indent=2))

@@ -11,13 +11,9 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-MODELS = ROOT / "models"
-DATA = ROOT / "data"
-TEXT = "paraphrase-multilingual-MiniLM-L12-v2"
-CN = "chinese-clip-vit-base-patch16"
-EN = "clip-vit-base-patch32"
-MANIFEST = json.loads((ROOT / "models.json").read_text())
+from src.config import CONFIGS, DATA, MODELS
+
+MANIFEST = json.loads((CONFIGS / "models.json").read_text(encoding="utf8"))
 
 
 def valid(path, digest):
@@ -110,7 +106,7 @@ def images():
 
 
 def papers():
-    items = json.loads((ROOT / "papers.json").read_text(encoding="utf8"))
+    items = json.loads((CONFIGS / "papers.json").read_text(encoding="utf8"))
     failures = []
     for key, title in items.items():
         name = re.sub(r'[<>:"/\\|?*]', ' ', title)

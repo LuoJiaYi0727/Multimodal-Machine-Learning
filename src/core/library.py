@@ -8,13 +8,13 @@ from pathlib import Path
 import numpy as np
 import pymupdf
 
-from download import ROOT, CN, EN
-from encoders import embed, encode_image, run
+from src.config import CN, EN, STORAGE
+from .encoders import embed, encode_image, run
 
 SUFFIXES = {"paper": {".pdf"}, "image": {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}}
 
 
-def connect(home=ROOT / "library"):
+def connect(home=STORAGE):
     home.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(home / "index.sqlite3", timeout=30)
     db.row_factory = sqlite3.Row

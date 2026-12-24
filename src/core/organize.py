@@ -6,8 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from encoders import embed
-from library import fingerprint, index_one, read_pdf, scan
+from .encoders import embed
+from .library import fingerprint, index_one, read_pdf, scan
 
 DEFAULT = "CV,NLP,多模态,生成模型,RL,具身智能"
 GROUPS = [

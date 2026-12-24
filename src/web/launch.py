@@ -3,8 +3,8 @@ import socket
 import threading
 import webbrowser
 
-from download import ROOT
-from webapp import create_app
+from src.config import STORAGE
+from .webapp import create_app
 
 if __name__ == "__main__":
     url = "http://127.0.0.1:8765/"
@@ -15,4 +15,4 @@ if __name__ == "__main__":
         webbrowser.open(url)
     else:
         threading.Timer(1,webbrowser.open,args=(url,)).start()
-        create_app(ROOT/"library").run(port=8765,host="127.0.0.1",debug=False)
+        create_app(STORAGE).run(port=8765,host="127.0.0.1",debug=False)
