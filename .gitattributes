@@ -1,1 +1,4 @@
-docs/video/*.mp4 filter=lfs diff=lfs merge=lfs -text
+Experiment2-Local-Literature-and-Image-Management/docs/video/*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.JPEG binary
+*.png binary
+*.pdf binary
