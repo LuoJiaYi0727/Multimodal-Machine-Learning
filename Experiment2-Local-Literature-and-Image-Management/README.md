@@ -90,7 +90,7 @@
 以下为 Windows 命令提示符（CMD）示例。如果已下载整个仓库，直接进入 `Experiment2-Local-Literature-and-Image-Management` 目录，从“创建虚拟环境”开始。
 
 ```bat
-git clone https://github.com/1004227102/Multimodal-Machine-Learning.git
+git clone https://github.com/LuoJiaYi0727/Multimodal-Machine-Learning.git
 cd Multimodal-Machine-Learning
 cd Experiment2-Local-Literature-and-Image-Management
 ```

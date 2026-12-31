@@ -12,7 +12,7 @@
 以下示例使用 Python 3.11 和 Windows 命令提示符。仓库已包含实验一的 441 张图片和标注。实验二的模型及样例数据由准备命令下载。演示视频由 Git LFS 管理，运行代码不依赖视频。
 
 ```bat
-git clone https://github.com/1004227102/Multimodal-Machine-Learning.git
+git clone https://github.com/LuoJiaYi0727/Multimodal-Machine-Learning.git
 cd Multimodal-Machine-Learning
 ```
 
