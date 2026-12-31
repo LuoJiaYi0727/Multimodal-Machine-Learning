@@ -10,6 +10,7 @@ __pycache__/
 !**/docs/report/*.pdf
 *.doc
 *.docx
+!/Experiment2-Local-Literature-and-Image-Management/docs/report/实验二_基于多模态模型的本地文献与图像管理_实验报告.docx
 *.docm
 ~$*
 .env

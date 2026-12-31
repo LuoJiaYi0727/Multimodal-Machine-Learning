@@ -5,7 +5,7 @@
 | 实验与代码 | 使用说明 | 报告与演示 |
 | --- | --- | --- |
 | [实验一 · 基于 CLIP 的图像噪声标签检测与纠正](Experiment1-CLIP-Noisy-Label-Detection-and-Correction/) | [数据检查与模型推理](Experiment1-CLIP-Noisy-Label-Detection-and-Correction/README.md) | [PDF 报告](Experiment1-CLIP-Noisy-Label-Detection-and-Correction/docs/实验一_基于CLIP的图像噪声标签检测与纠正_实验报告.pdf) · [50 条候选](Experiment1-CLIP-Noisy-Label-Detection-and-Correction/outputs/noisy_50.json) · [完整排名](Experiment1-CLIP-Noisy-Label-Detection-and-Correction/outputs/ranking.csv) |
-| [实验二 · 基于多模态模型的本地文献与图像管理](Experiment2-Local-Literature-and-Image-Management/) | [安装、六个核心命令与网页操作](Experiment2-Local-Literature-and-Image-Management/README.md) | [PDF 报告](Experiment2-Local-Literature-and-Image-Management/docs/report/实验二_基于多模态模型的本地文献与图像管理_实验报告.pdf) · [运行截图](Experiment2-Local-Literature-and-Image-Management/docs/screenshots/) · [演示视频](Experiment2-Local-Literature-and-Image-Management/docs/video/演示视频.mp4) |
+| [实验二 · 基于多模态模型的本地文献与图像管理](Experiment2-Local-Literature-and-Image-Management/) | [安装、六个核心命令与网页操作](Experiment2-Local-Literature-and-Image-Management/README.md) | [PDF 报告](Experiment2-Local-Literature-and-Image-Management/docs/report/实验二_基于多模态模型的本地文献与图像管理_实验报告.pdf) · [Word 报告](Experiment2-Local-Literature-and-Image-Management/docs/report/实验二_基于多模态模型的本地文献与图像管理_实验报告.docx) · [运行截图](Experiment2-Local-Literature-and-Image-Management/docs/screenshots/) · [演示视频](Experiment2-Local-Literature-and-Image-Management/docs/video/演示视频.mp4) |
 
 ## 获取项目
 

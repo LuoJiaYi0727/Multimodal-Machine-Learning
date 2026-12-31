@@ -6,7 +6,7 @@
 
 知屿支持用中文或英文检索本地 PDF 和图片。输入研究问题，可以找到论文中的相关段落并跳转到对应页。输入画面描述，可以从图片库中查找匹配的照片。下载模型后，检索和分类均在本机运行，无需 API 密钥。
 
-**查看演示**　[PDF 报告](docs/report/实验二_基于多模态模型的本地文献与图像管理_实验报告.pdf) · [演示视频](docs/video/演示视频.mp4) · [文献检索截图](docs/screenshots/papers.png) · [图像检索截图](docs/screenshots/images.png) · [分类目录截图](docs/screenshots/archive.png)
+**查看演示**　[PDF 报告](docs/report/实验二_基于多模态模型的本地文献与图像管理_实验报告.pdf) · [Word 报告](docs/report/实验二_基于多模态模型的本地文献与图像管理_实验报告.docx) · [演示视频](docs/video/演示视频.mp4) · [文献检索截图](docs/screenshots/papers.png) · [图像检索截图](docs/screenshots/images.png) · [分类目录截图](docs/screenshots/archive.png)
 
 **运行项目**　[环境配置](#环境配置与依赖安装) · [六个核心命令](#六个核心命令) · [使用说明](#使用说明) · [常见问题](#常见问题)
 
@@ -60,7 +60,7 @@
 │   ├── test_library.py         索引、检索、归档、撤销及网页测试
 │   └── evaluate.py             样例检索评测，读取 COCO128 标签核对结果
 └── docs/
-    ├── report/                 PDF 报告
+    ├── report/                 PDF 和 Word 报告
     ├── video/                  演示视频.mp4
     ├── screenshots/            papers.png、images.png 和 archive.png
     └── results/                results.json，保存检索排名与命中统计
